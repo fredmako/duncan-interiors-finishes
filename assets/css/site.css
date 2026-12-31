@@ -71,3 +71,11 @@
  .about-title{font-size:clamp(2.8rem,12vw,3.8rem)}
  .about-signoff{margin-top:1.8rem}
 }
+
+/* Portfolio honesty-first empty state */
+.portfolio-empty-section{background:var(--paper);min-height:420px;display:flex;align-items:center}
+.portfolio-empty-state{max-width:820px;margin:0 auto;background:#fff;padding:clamp(2rem,6vw,4.5rem);border:1px solid var(--line);box-shadow:0 18px 50px rgba(23,23,20,.045)}
+.portfolio-empty-state .section-title{max-width:650px}
+.portfolio-empty-state>p:not(.lead-copy){color:#77766f;max-width:680px}
+.hero-image-note{position:absolute;left:calc((100% - min(100% - 24px, 1320px))/2);bottom:1.1rem;z-index:2;color:#d7d3c8;background:rgba(16,16,15,.58);padding:.35rem .65rem;font-size:.65rem;letter-spacing:.04em}
+@media(max-width:767px){.hero-image-note{left:12px;right:12px;bottom:.6rem;width:max-content;max-width:calc(100% - 24px)}.portfolio-empty-state{padding:1.6rem}}

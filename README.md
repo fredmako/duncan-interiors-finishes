@@ -2,10 +2,13 @@
 
 A responsive Bootstrap 5 portfolio and lead-generation website for Duncan Ondieki's interior design, renovation and finishing business.
 
-## Foundation
-- Selected starting template: FineOak (uiCookies), a seven-page Bootstrap 5 interior design template.
-- This repository contains a tailored implementation using Bootstrap 5 and vanilla JavaScript, with an editorial black, ivory and muted-gold visual direction.
-- Supabase-ready project portfolio, image storage and enquiry form integration.
+## Confirmed foundation
+- Selected template: FineOak (uiCookies), adapted with Bootstrap 5 and vanilla JavaScript.
+- Visual direction: premium charcoal, ivory and muted metallic gold.
+- Production hosting: Vercel — https://duncan-interiors-finishes.vercel.app
+- Source repository: https://github.com/fredmako/duncan-interiors-finishes
+- Main branch is connected to the Vercel production project.
+- Primary contact: Duncan Ondieki, +254 759 158 913 (phone and WhatsApp).
 
 ## Pages
 - Home — `index.html`
@@ -16,31 +19,40 @@ A responsive Bootstrap 5 portfolio and lead-generation website for Duncan Ondiek
 - Project detail template — `portfolio-single.html`
 - Contact — `contact.html`
 
+## Services shown
+- Interior design.
+- Floor and wall tiling.
+- Gypsum board ceilings and partitions.
+- Interior and exterior painting.
+- Exterior finishing.
+- Renovation works.
+
+## Photography and portfolio integrity
+- The About page uses `assets/images/duncan-about-portrait-final.webp`. The previous `duncan-about-portrait-hq.webp` asset was found not to render in the production browser QA and is no longer referenced.
+- Gallery and homepage interior photographs are temporary inspiration images, clearly labelled as not Duncan's completed projects.
+- The Portfolio page is intentionally an honest empty state until authentic completed-project photographs and details are supplied. Do not invent projects, testimonials, client names, ratings or project statistics.
+- Obtain Duncan's approval of the portrait likeness before wider promotional use.
+
+## Contact and enquiry behavior
+- Phone and WhatsApp links use +254 759 158 913.
+- The contact form currently prepares a WhatsApp message; it does not store enquiries in a database.
+- No business email or physical location is published because neither has been confirmed.
+- Do not claim that website enquiries are saved or delivered to a CRM/database until a real backend is provisioned and the end-to-end flow is tested.
+
+## Backend direction
+- The current public website is static and does not need a backend for its present pages and WhatsApp contact route.
+- If server-side functionality becomes necessary, assess Cloudflare Workers with D1 for enquiry/project metadata and R2 for images.
+- Supabase is not provisioned and must not be provisioned without a specific requirement and renewed approval. Existing Supabase-ready code/schema is dormant.
+
 ## Local preview
 Open `index.html` in a browser or serve this folder with any static HTTP server.
 
-## Supabase setup
-1. Create a dedicated Supabase project for this website.
-2. Run `supabase/schema.sql` in the project's SQL editor.
-3. Copy `assets/js/supabase-config.example.js` to `assets/js/supabase-config.js`.
-4. Set the project URL and publishable key in the copied file.
-5. Load `supabase-config.js` before `app.js` on the contact page. Never expose a service-role or secret key in browser code.
-6. Set trusted `app_metadata.role = admin` for the account that will manage projects and enquiries.
-
-The current contact form falls back to a prefilled WhatsApp message until Supabase configuration is added. Public portfolio queries and the future admin dashboard will be connected after the dedicated project is created.
-
-## Contact details currently supplied
-- Duncan Ondieki
-- Phone / WhatsApp: +254 759 158 913
-
-Email and business location are intentionally omitted until confirmed.
-
-## Photography
-Images currently used in the homepage and gallery are temporary inspiration images, not claims of Duncan's completed work. Replace them with authentic project photos before public launch. The portrait is provisional and should be approved by Duncan before publication.
-
-## Hosting
-Target initial hosting: GitHub Pages (free static hosting). No deployment workflow is enabled and no deployment has been performed. Supabase is a separate backend service; confirm the target organization and any quoted costs before provisioning.
+## Current release notes
+- About portrait display fix: switch the page to the valid `duncan-about-portrait-final.webp` asset after TinyFish identified the previous HQ asset as malformed in production.
+- Portfolio changed from sample project cards to a real-project-first empty state; inspiration remains in the Gallery.
+- Home CTAs distinguish inspiration from completed work and the process section sets expectations around scope, quotation and communication.
+- Contact form button and notice now describe the WhatsApp fallback accurately.
 
 ## Template reference
 FineOak — https://uicookies.com/downloads/fineoak-free-responsive-bootstrap-website-template/
-FineOak is described by its publisher as Bootstrap 5, seven pages, no jQuery, and free for personal and commercial use. Review the publisher's current license before distribution.
+FineOak is described by its publisher as a Bootstrap 5, seven-page template. Review the publisher's current licence before distribution.
