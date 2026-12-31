@@ -10,3 +10,18 @@ const form=document.querySelector("#enquiry-form");
 if(form){form.addEventListener("submit",async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const status=document.querySelector("#form-status");const supabaseUrl=window.DUNCAN_SUPABASE_URL;const supabaseKey=window.DUNCAN_SUPABASE_ANON_KEY;
 if(supabaseUrl&&supabaseKey){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");const client=createClient(supabaseUrl,supabaseKey);const {error}=await client.from("enquiries").insert([{name:data.name,phone:data.phone,email:data.email||null,service:data.service,message:data.message}]);if(error)throw error;status.textContent="Thank you. Your enquiry has been received.";form.reset();return}catch(err){console.error("Supabase enquiry submission failed:",err);status.textContent="Online submission is not available right now. Your WhatsApp message is ready instead."}}
 const message=["Hello Duncan Interiors & Finishes, I'd like to discuss a project.","Name: "+data.name,"Phone: "+data.phone,"Email: "+(data.email||"Not provided"),"Service: "+data.service,"Project: "+data.message].join("\n");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");status.textContent="A WhatsApp message has been prepared. Please review and send it to Duncan.";});}
+
+// When Supabase is configured, replace temporary project placeholders with published records.
+async function loadPublishedProjects(){
+ const mount=document.querySelector("#project-list");
+ if(!mount||!window.DUNCAN_SUPABASE_URL||!window.DUNCAN_SUPABASE_ANON_KEY)return;
+ try{
+  const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const client=createClient(window.DUNCAN_SUPABASE_URL,window.DUNCAN_SUPABASE_ANON_KEY);
+  const {data,error}=await client.from("projects").select("title,slug,category,summary,cover_image").eq("is_published",true).order("display_order",{ascending:true}).order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!data?.length){mount.innerHTML='<div class="col-12"><p class="lead-copy">Duncan’s project portfolio is being prepared. Please check back soon.</p></div>';return;}
+  mount.innerHTML=data.map(p=>'<div class="col-md-6"><a class="project-card" href="portfolio-single.html?project='+encodeURIComponent(p.slug)+'"><img src="'+(p.cover_image||'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85')+'" alt="'+String(p.title).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><div><span>'+String(p.category).toUpperCase()+'</span><h2>'+p.title+'</h2><p>'+p.summary+'</p></div></a></div>').join('');
+ }catch(error){console.error("Could not load portfolio projects:",error);}
+}
+loadPublishedProjects();
