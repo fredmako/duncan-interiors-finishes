@@ -2,6 +2,7 @@ export interface Env {
   DB: D1Database;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
+  ADMIN_EMAILS: string;
 }
 
 type AccessClaims = { email?: string; aud?: string[]; iss?: string; exp?: number; };
@@ -42,6 +43,8 @@ export default {
     if (request.method !== "GET") return json({error:"Method not allowed"},405);
     const identity = await verifyAccess(request,env);
     if (!identity?.email) return json({error:"Administrator authentication required"},401);
+  const allowed = (env.ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+  if (!allowed.includes(identity.email.toLowerCase())) return json({error:"Administrator identity is not allowlisted"},403);
     const overview = await env.DB.batch([
       env.DB.prepare("SELECT COUNT(*) AS count FROM enquiries WHERE status IN ('new','contacted','quoted')"),
       env.DB.prepare("SELECT COUNT(*) AS count FROM projects WHERE is_published = 1"),
