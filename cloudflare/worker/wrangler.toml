@@ -1,0 +1,13 @@
+name = "duncan-admin"
+main = "src/index.ts"
+compatibility_date = "2026-12-31"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duncan-admin"
+database_id = "bdc97fb9-6666-4a70-a8e8-2f14ba34eac0"
