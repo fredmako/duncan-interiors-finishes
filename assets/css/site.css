@@ -32,3 +32,15 @@
  .about-title{font-size:clamp(2.8rem,12vw,3.8rem)}
  .about-signoff{margin-top:1.8rem}
 }
+
+/* Approved transparent Duncan portrait: no background blending or fade mask needed */
+.about-portrait-wrap{width:calc(100% + 2rem);height:auto;min-height:0;max-height:none;overflow:visible}
+.about-portrait{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center bottom;mix-blend-mode:normal;mask-image:none!important;-webkit-mask-image:none!important;filter:none}
+@media(max-width:991.98px){
+ .about-portrait-wrap{width:min(88%,400px);height:auto;min-height:0;max-height:none}
+ .about-portrait{width:100%;height:auto;max-height:480px;object-fit:contain;mask-image:none!important;-webkit-mask-image:none!important}
+}
+@media(max-width:575.98px){
+ .about-portrait-wrap{width:min(100%,340px);max-height:none}
+ .about-portrait{max-height:none}
+}
