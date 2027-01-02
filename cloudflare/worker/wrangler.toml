@@ -14,6 +14,10 @@ database_id = "bdc97fb9-6666-4a70-a8e8-2f14ba34eac0"
 
 migrations_dir = "../schema"
 
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "duncan-project-media"
+
 [vars]
 ACCESS_TEAM_DOMAIN = "falling-tree-7116.cloudflareaccess.com"
 ACCESS_AUD = "bd7c3b0b723abb0366543af880a5dc4b8d37f895e4ffb366452560cd50c060fd"
